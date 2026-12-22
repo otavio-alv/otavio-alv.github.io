@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Otávio Alves | Desenvolvedor IA</title>
+  <meta name="description" content="Portfólio de Otávio Alves, graduando em Ciência da Computação pela UFOP e desenvolvedor que une Deep Learning e sistemas seguros.">
+  <meta name="theme-color" content="#0d2a88">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body class="overflow-x-hidden bg-brand font-sans text-white antialiased">
+
+  <!-- INÍCIO -->
+  <div id="inicio" class="relative">
+    <!-- Fundo animado (script.js). A imagem só aparece se o navegador não tiver WebGL. -->
+    <div data-ondas="224,224,224" class="pointer-events-none absolute top-20 left-0 h-[calc(100svh-5rem)] w-full overflow-hidden opacity-70">
+      <img src="./assets/ondas-azul.png" alt="" loading="lazy" width="1899" height="1080" class="size-full object-cover">
+    </div>
+
+    <header id="header" data-state="top"
+      class="inset-x-0 top-0 z-50 flex items-center gap-4 bg-brand px-5 py-2 sm:gap-10 lg:px-25 lg:py-3
+        data-[state=top]:absolute data-[state=top]:bg-transparent data-[state=top]:pt-5 data-[state=top]:lg:pt-10
+        data-[state=hidden]:fixed data-[state=hidden]:-translate-y-full
+        data-[state=shown]:fixed data-[state=hidden]:transition-[translate] data-[state=shown]:transition-[translate] duration-300 motion-reduce:transition-none">
+      <a href="#inicio" aria-label="Início" class="shrink-0 transition duration-500 motion-safe:hover:rotate-90">
+        <img src="./assets/logo.png" alt="" width="218" height="241" class="h-10 w-auto lg:h-15">
+      </a>
+      <nav aria-label="Principal" class="flex grow justify-between text-base font-medium tracking-title whitespace-nowrap sm:grow-0 sm:gap-10 sm:text-xl lg:text-2xl">
+        <a href="#inicio" aria-current="true" class="py-3 underline-offset-4 aria-[current]:italic hover:underline">Início</a>
+        <a href="#sobre" class="py-3 underline-offset-4 aria-[current]:italic hover:underline">Sobre Mim</a>
+        <a href="#projetos" class="py-3 underline-offset-4 aria-[current]:italic hover:underline">Projetos</a>
+        <a href="#contato" class="py-3 underline-offset-4 aria-[current]:italic hover:underline">Contato</a>
+      </nav>
+      <div class="hidden h-[3px] grow bg-white md:block"></div>
+    </header>
+
+    <div class="relative flex h-svh min-h-130 flex-col-reverse justify-start gap-8 px-5 pb-12 sm:flex-row sm:items-end sm:justify-between lg:px-25">
+      <a href="#sumario" class="self-start py-2 text-2xl font-medium tracking-title underline-offset-8 [text-shadow:0_4px_22px_#0d2a88] hover:underline sm:self-end lg:py-0 lg:text-[2rem]">Conheça mais↓</a>
+      <div class="text-right font-bold">
+        <h1 class="tracking-title text-5xl leading-[1.21] lg:text-[4rem]">OTAVIO_ALV</h1>
+        <p class="tracking-title -mt-1.5 text-[2.1rem] leading-[1.21] whitespace-pre lg:-mt-2.25 lg:text-[2.8125rem]">Desenvolvedor  IA</p>
+        <p class="tracking-title -mt-1.5 ml-auto w-fit rotate-180 text-[2rem] leading-[1.21] lg:-mt-2.5 lg:text-[2.75rem]">©2026</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SUMÁRIO -->
+    <section id="sumario" aria-labelledby="t-sumario" class="secao secao-emenda">
+      <h2 id="t-sumario" class="tab">Sumário</h2>
+      <nav aria-label="Sumário" class="mt-6 grid justify-items-start gap-2 md:grid-cols-[1fr_auto_1fr] lg:mt-9.25">
+        <a href="#sobre" class="big-link md:max-lg:text-3xl">1. Sobre Mim</a>
+        <a href="#projetos" class="big-link md:max-lg:text-3xl">2. Projetos</a>
+        <a href="#contato" class="big-link md:justify-self-end md:max-lg:text-3xl">3. Contato</a>
+      </nav>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section id="sobre" aria-labelledby="t-sobre" class="secao">
+      <p class="tab">Sobre Mim</p>
+      <h2 id="t-sobre" class="title mt-6 lg:mt-9.25">Prazer, sou Otávio Alves!</h2>
+      <div class="mt-6 space-y-2 font-mono leading-[1.2] tracking-code lg:mt-9.25 lg:space-y-0 lg:text-2xl lg:leading-[1.03]">
+        <p>&gt; Graduando em Ciência da Computação pela Universidade Federal de Ouro Preto (UFOP)</p>
+        <p>&gt; Desenvolvedor que une sistemas de Deep Learning e sistemas seguros</p>
+      </div>
+
+      <div class="quadros mt-10 grid gap-6 md:grid-cols-2 lg:mt-13">
+        <article class="caixa card">
+          <p class="card-tag">// stack</p>
+          <h3 class="card-title">Competências</h3>
+          <dl class="mt-3.25 grid grid-cols-[5.5rem_1fr] font-mono leading-[1.59] tracking-code lg:grid-cols-[5.96rem_1fr] lg:text-lg lg:leading-[1.59] [&_dt]:text-label">
+            <dt>langs</dt><dd>Python - Rust - C++</dd>
+            <dt>backend</dt><dd>FastAPI - SQLite - JWT</dd>
+            <dt>ia</dt><dd>PyTorch - Redes Neurais</dd>
+            <dt>security</dt><dd>DID/VCs - ZKP - Privacy by design</dd>
+            <dt>tools</dt><dd>Linux - Claude Code - Docker - Git - AWS</dd>
+            <dt>idiomas</dt><dd>Inglês B2</dd>
+          </dl>
+        </article>
+
+        <article class="caixa card">
+          <p class="card-tag">// foco</p>
+          <h3 class="card-title">LLMs e  Redes Neurais</h3>
+          <div class="card-body">
+            <p>Aprendendo a criar modelos, de redes neurais a LLMs.</p>
+            <p>Já na prática: detecção de anomalias visuais com PyTorch (ResNet-18, professor-aluno, dataset VisA).</p>
+            <p><a href="#projetos" class="text-label underline-offset-4 hover:underline">&gt; próximos projetos abaixo ↓</a></p>
+          </div>
+        </article>
+
+        <article class="caixa card xl:col-start-1 xl:row-start-2">
+          <p class="card-tag">// agora</p>
+          <h3 class="card-title">LLMs e  Redes Neurais</h3>
+          <div class="card-body">
+            <p>IC no KryptoLab (UFOP): autorização descentralizada e privada, um análogo ao OAuth com DIDs, credenciais verificáveis e ZKP.</p>
+            <p class="text-label">&gt; status: em desenvolvimento</p>
+          </div>
+        </article>
+
+        <article class="caixa card xl:col-start-2 xl:row-start-2">
+          <p class="card-tag">// publicações</p>
+          <h3 class="card-title">Artigos publicados</h3>
+          <div class="card-body">
+            <p><strong>BraZKIL</strong> - SBSeg 2026<br>Verificação de maioridade privada que revela só se a pessoa tem 18+, sem nenhum dado extra.</p>
+            <p><strong>gFHIR-HA</strong> - SBCAS 2026<br>Consentimento e auditoria verificáveis para sistemas de saúde FHIR.</p>
+          </div>
+        </article>
+
+        <figure class="foto-primeiro relative flex flex-col caixa md:col-span-2 md:flex-row xl:col-span-1 xl:row-span-2 xl:row-start-1 xl:flex-col">
+          <img src="./assets/foto.webp" alt="Otávio Alves, de óculos e camisa preta, em um evento" width="1200" height="1821"
+            class="aspect-[503/544] w-full border-b border-white object-cover object-[50%_62%] md:w-1/2 md:border-r md:border-b-0 xl:aspect-auto xl:min-h-0 xl:w-full xl:grow xl:h-0 xl:basis-136 xl:border-r-0 xl:border-b">
+          <p class="foto-tag">// esse sou eu</p>
+          <figcaption class="p-5 font-mono leading-[1.2] tracking-code md:self-center lg:text-lg lg:leading-[1.03] legenda xl:self-stretch">&gt; no meu tempo livre tô sempre viajando, jogando ou criando designs</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" aria-labelledby="t-projetos" class="secao secao-emenda relative overflow-hidden bg-paper text-brand">
+      <p class="tab border-brand">Projetos</p>
+      <h2 id="t-projetos" class="title mt-6 lg:mt-9.25">Projetos pessoais e acadêmicos desenvolvidos</h2>
+
+      <div class="palco relative -mx-5 px-5 lg:-mx-25 lg:px-25">
+        <div data-ondas="14,42,137" class="pointer-events-none absolute inset-0 overflow-hidden opacity-70">
+          <img src="./assets/ondas-transparente.png" alt="" loading="lazy" width="1899" height="1046" class="size-full object-cover">
+        </div>
+        <!-- Para adicionar um projeto, copie um bloco <a class="project">…</a> -->
+        <div class="relative grid gap-6 md:grid-cols-2">
+          <a class="project" href="https://github.com/otavio-alv/Visual-Anomaly-Detection-CNN---BCC406" target="_blank" rel="noopener">
+            <span class="font-mono leading-[1.03] tracking-code lg:text-lg">// deep learning</span>
+            <h3 class="card-title">Detecção de Anomalias Visuais</h3>
+            <p class="card-body">Encontra defeitos em imagens treinando só com exemplos normais: STFPM professor-aluno com ResNet-18, em PyTorch, no dataset VisA.</p>
+            <img class="project-img" src="./assets/projetos/anomalias.webp" alt="Quatro produtos com defeito e, abaixo de cada um, o mapa de calor em que o modelo localiza a anomalia" loading="lazy" width="1280" height="720">
+            <span class="mt-auto pt-6 font-mono tracking-code lg:text-lg">&gt; ver no GitHub ↗</span>
+          </a>
+          <a class="project" href="https://github.com/otavio-alv/BraZKIL" target="_blank" rel="noopener">
+            <span class="font-mono leading-[1.03] tracking-code lg:text-lg">// identidade digital</span>
+            <h3 class="card-title">BraZKIL</h3>
+            <p class="card-body">Prova de conceito de verificação de idade com privacidade, usando DIDs, SD-JWT VCs e divulgação seletiva. Artefato do SBSeg 2026.</p>
+            <img class="project-img" src="./assets/projetos/brazkil.webp" alt="Loja de demonstração do BraZKIL pedindo a verificação de idade por QR code" loading="lazy" width="1280" height="720">
+            <span class="mt-auto pt-6 font-mono tracking-code lg:text-lg">&gt; ver no GitHub ↗</span>
+          </a>
+          <a class="project" href="https://github.com/otavio-alv/gFHIR-HA" target="_blank" rel="noopener">
+            <span class="font-mono leading-[1.03] tracking-code lg:text-lg">// saúde digital</span>
+            <h3 class="card-title">gFHIR-HA</h3>
+            <p class="card-body">Consentimento e auditoria verificáveis para sistemas de saúde FHIR. Artigo publicado no SBCAS 2026.</p>
+            <img class="project-img" src="./assets/projetos/gfhir-ha.webp" alt="Diagrama das seis camadas do gFHIR-HA, das aplicações de saúde à infraestrutura de confiança ICP-Brasil" loading="lazy" width="1280" height="720">
+            <span class="mt-auto pt-6 font-mono tracking-code lg:text-lg">&gt; ver no GitHub ↗</span>
+          </a>
+          <a class="project" href="https://github.com/otavio-alv/codigoX_BCC323" target="_blank" rel="noopener">
+            <span class="font-mono leading-[1.03] tracking-code lg:text-lg">// educação</span>
+            <h3 class="card-title">Jornada Código X</h3>
+            <p class="card-body">Plataforma gamificada que ensina os primeiros passos no computador a meninas iniciantes, com desafios, pontos e medalhas. Feita em Django e PostgreSQL.</p>
+            <img class="project-img" src="./assets/projetos/codigo-x.webp" alt="Trilha de desafios da plataforma Código X, com pontos e progresso da aluna" loading="lazy" width="1280" height="720">
+            <span class="mt-auto pt-6 font-mono tracking-code lg:text-lg">&gt; ver no GitHub ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" aria-labelledby="t-contato" class="secao">
+      <h2 id="t-contato" class="tab">Contato</h2>
+      <div class="mt-6 flex flex-col items-start gap-2 md:flex-row md:justify-between lg:mt-9.25">
+        <a class="big-link" href="https://github.com/otavio-alv" target="_blank" rel="me noopener">GitHub ↗</a>
+        <a class="big-link" href="https://www.linkedin.com/in/otavio-alves-gomes" target="_blank" rel="me noopener">LinkedIn ↗</a>
+      </div>
+      <a class="big-link mt-2 inline-block text-[min(5.9vw,2.5rem)] whitespace-nowrap lg:mt-4 lg:text-[4rem]" href="mailto:otavio.alves0210@gmail.com">otavio.alves0210@gmail.com</a>
+    </section>
+  </main>
+
+  <!-- FINAL -->
+  <footer id="final" class="relative overflow-hidden border-t-4 border-white">
+    <div data-ondas="224,224,224" class="pointer-events-none absolute inset-0 overflow-hidden opacity-25">
+      <img src="./assets/ondas-azul.png" alt="" loading="lazy" width="1899" height="1080" class="size-full object-cover">
+    </div>
+
+    <div class="relative flex flex-col items-center px-5 py-24 text-center lg:px-25 lg:py-40">
+      <img data-vortice src="./assets/logo.png" alt="" loading="lazy" width="218" height="241" class="h-20 w-auto lg:h-28">
+      <h2 class="title mt-10 max-w-[16em] text-balance">Estou buscando oportunidades de emprego</h2>
+      <p class="mt-6 max-w-[46ch] font-mono leading-[1.28] tracking-code text-balance lg:text-2xl lg:leading-[1.28]">Tem uma vaga em IA, Deep Learning ou sistemas seguros? Vamos conversar.</p>
+      <a href="mailto:otavio.alves0210@gmail.com?subject=Oportunidade%20de%20emprego"
+        class="mt-10 border-2 border-white bg-white px-6 py-4 font-mono tracking-code text-brand transition-colors duration-200 hover:bg-brand hover:text-white lg:px-8 lg:text-2xl">&gt; me mande um email ↗</a>
+    </div>
+
+    <div class="relative mx-5 flex items-center justify-between gap-4 border-t-2 border-white py-3 font-medium tracking-title lg:mx-25 lg:py-5 lg:text-2xl">
+      <p>© 2026 Otávio Alves</p>
+      <a href="#inicio" class="py-2 underline-offset-4 hover:underline">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

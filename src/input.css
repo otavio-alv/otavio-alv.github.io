@@ -1,0 +1,75 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@font-face { font-family: "Inter"; font-weight: 500; font-style: normal; font-display: swap; src: url("./assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-style: italic; font-display: swap; src: url("./assets/fonts/inter-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("./assets/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("./assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("./assets/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2"); }
+
+/* Cores e fontes do Figma */
+@theme {
+  --color-brand: #0d2a88;
+  --color-paper: #d9d9d9;
+  --color-label: #a7bcff;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --tracking-title: -0.06em;
+  --tracking-code: -0.07em;
+}
+
+@layer base {
+  /* O frame do Figma tem 1899px. No desktop, 1rem acompanha a largura da tela
+     para manter as proporções do design (em 1899px, 1rem = 16px). */
+  @media (width >= 64rem) {
+    html { font-size: clamp(12.5px, 0.8425vw, 22px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+}
+
+@layer components {
+  .tab { @apply border-b-4 text-2xl leading-[1.21] font-medium tracking-title lg:text-[2rem]; }
+  .title { @apply text-[2.5rem] leading-[1.1] font-bold tracking-title lg:text-[4rem] lg:leading-[1.21]; }
+  /* Hover das caixas de Sobre Mim: fundo branco e todo o texto em azul */
+  .caixa {
+    @apply border-2 border-white transition duration-200
+      hover:bg-white hover:text-brand;
+  }
+  .caixa :is(.card-tag, dt, .text-label) { @apply transition-colors duration-200; }
+  .card {
+    @apply p-5 lg:min-h-77.5 lg:py-6.75;
+  }
+  .card-tag { @apply font-mono leading-[1.03] tracking-code text-white/70 lg:text-lg lg:leading-[1.03]; }
+  .card-title { @apply mt-3.25 text-[1.75rem] leading-[1.03] font-bold tracking-code whitespace-pre-wrap lg:text-[2rem]; }
+  .card-body { @apply mt-3.25 space-y-[1.28em] font-mono leading-[1.28] tracking-code lg:text-lg lg:leading-[1.28]; }
+  .project {
+    @apply flex flex-col border-2 border-brand bg-paper p-6 text-brand transition duration-200 lg:min-h-77.5 lg:p-6.75
+      hover:bg-brand hover:text-white;
+  }
+  .big-link { @apply text-[2.5rem] leading-[1.21] font-bold tracking-title decoration-4 underline-offset-8 hover:underline lg:text-[4rem]; }
+}
+
+/* Fora da camada de componentes para vencer as cores utilitárias (text-label etc.) */
+@media (hover: hover) {
+  .caixa:hover :is(.card-tag, dt, .text-label) { color: var(--color-brand); }
+}
+
+/* Em telas estreitas a foto vem antes das outras caixas */
+@media (width < 80rem) {
+  .foto-primeiro { order: -1; }
+}
+
+/* Dithering que segue o mouse nos quadros (script.js, parte 4): fica atrás do texto */
+.caixa,.project{position:relative;isolation:isolate;overflow:clip}.pontos{position:absolute;top:0;left:0;z-index:-1;max-width:none;pointer-events:none;image-rendering:pixelated;color:var(--color-label);opacity:.55}.project .pontos{opacity:.22}
+/* Etiqueta sobre a foto, na mesma posição dos rótulos dos outros quadros */
+.foto-tag{position:absolute;top:1.25rem;left:1.25rem;pointer-events:none;font-family:var(--font-mono);line-height:1.03;letter-spacing:var(--tracking-code);color:var(--color-white);margin:-.5rem 0 0 -.625rem;padding:.5rem .625rem;border:1px solid var(--color-white);background-color:var(--color-brand);transition:color .2s,background-color .2s,border-color .2s}@media (hover:hover){.caixa:hover .foto-tag{background-color:var(--color-white);color:var(--color-brand);border-color:var(--color-brand)}}@media (min-width:64rem){.foto-tag{top:1.6875rem;left:1.6875rem;font-size:var(--text-lg)}}
+/* Imagem dos projetos: entre o texto e o link, alinhada na base do quadro */
+.project .card-body{margin-bottom:1.5rem}.project-img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;margin-top:auto;border:1px solid currentColor;object-fit:cover;font-family:var(--font-mono);letter-spacing:var(--tracking-code)}.project-img+span{margin-top:0}
+/* Ritmo entre seções: o mesmo respiro em toda a página */
+.secao{padding:5rem 1.25rem}.secao-emenda{padding-bottom:0}.palco{padding-top:2.5rem;padding-bottom:8rem}@media (min-width:64rem){.secao{padding:8rem 6.25rem}.secao-emenda{padding-bottom:0}.palco{padding-top:3.25rem;padding-bottom:18rem}.card,.legenda{padding:1.6875rem}}@media (min-width:80rem){.quadros{grid-template-columns:repeat(3,minmax(0,1fr))}.foto-primeiro{grid-column:3}}
+
+/* Passagem em dithering do azul para o cinza, no topo de Projetos */
+#projetos:before{content:"";pointer-events:none;position:absolute;inset:0 0 auto;height:45px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='45' viewBox='0 0 4 15' shape-rendering='crispEdges'%3E%3Cpath fill='%230d2a88' d='M0 0h4v1H0zM0 1h2v1H0zM3 1h1v1H3zM0 2h4v1H0zM1 3h1v1H1zM3 3h1v1H3zM0 4h4v1H0zM1 5h1v1H1zM3 5h1v1H3zM0 6h1v1H0zM2 6h1v1H2zM1 7h1v1H1zM3 7h1v1H3zM0 8h1v1H0zM2 8h1v1H2zM1 9h1v1H1zM0 10h1v1H0zM2 10h1v1H2zM0 12h1v1H0zM2 12h1v1H2zM2 14h1v1H2z'/%3E%3C/svg%3E") 0 0/12px 45px repeat-x}
