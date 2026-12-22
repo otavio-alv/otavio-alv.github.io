@@ -279,9 +279,21 @@ void main(){
 
     el.style.height = el.offsetHeight + 'px'; // segura a altura enquanto as letras mudam
 
+    // Só uma cópia visual é embaralhada: o texto real fica invisível, mas legível para leitores de tela
+    const partes = nos.filter(({ original }) => original.trim()).map(({ no, original, inicio }) => {
+      const real = document.createElement('span');
+      const copia = document.createElement('span');
+      real.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+      copia.setAttribute('aria-hidden', 'true');
+      copia.textContent = original;
+      no.replaceWith(real, copia);
+      real.append(no);
+      return { no, real, copia, original, inicio };
+    });
+
     function terminar() {
       cancelAnimationFrame(quadro);
-      nos.forEach(({ no, original }) => { no.data = original; });
+      partes.forEach(({ no, real, copia }) => { copia.remove(); real.replaceWith(no); });
       el.style.height = '';
       el.style.opacity = '';
       encerrar.delete(el);
@@ -293,8 +305,8 @@ void main(){
       if (progresso >= 0 && t - ultimaTroca >= TROCA) {
         ultimaTroca = t;
         const prontas = progresso * total;
-        nos.forEach(({ no, original, inicio }) => {
-          no.data = original.replace(/[\p{L}\p{N}]/gu, (letra, i) => inicio + i < prontas ? letra : sortear(letra));
+        partes.forEach(({ copia, original, inicio }) => {
+          copia.textContent = original.replace(/[\p{L}\p{N}]/gu, (letra, i) => inicio + i < prontas ? letra : sortear(letra));
         });
         el.style.opacity = '';
       }
